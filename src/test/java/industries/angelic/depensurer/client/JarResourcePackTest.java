@@ -56,7 +56,8 @@ public class JarResourcePackTest {
             Arrays.asList(new DepDeclaration.Remap("assets/depensurertarget/", "assets/depensurertest/")),
             true,
             EnsureDep.Side.CLIENT,
-            false);
+            false,
+            "");
         JarResourcePack pack = new JarResourcePack(jar, dep, "Dep Ensurer: test");
 
         ResourceLocation marker = new ResourceLocation("depensurertest", "textures/items/marker.png");

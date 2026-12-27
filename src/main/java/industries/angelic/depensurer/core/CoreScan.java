@@ -74,7 +74,7 @@ public final class CoreScan {
 
     public Resolution run() {
         Set<File> declaringJars = new HashSet<>();
-        List<ModDeclaration> declarations = collectDeclarations(declaringJars);
+        List<ModDeclaration> declarations = switchedOn(collectDeclarations(declaringJars));
         if (declarations.isEmpty()) {
             return result(
                 declarations,
@@ -142,6 +142,36 @@ public final class CoreScan {
             LOG.info("{} mods declare asset sources", byClass.size());
         }
         return new ArrayList<>(byClass.values());
+    }
+
+    /**
+     * Drops the deps whose {@code enabledBy} switch is off, and the alternatives of those, as if never declared. The
+     * switches are in config/ next to the mods folder.
+     */
+    private List<ModDeclaration> switchedOn(List<ModDeclaration> declarations) {
+        File configDir = new File(modsDir.getParentFile(), "config");
+        List<ModDeclaration> on = new ArrayList<>();
+        for (ModDeclaration mod : declarations) {
+            Set<String> off = new HashSet<>();
+            for (DepDeclaration dep : mod.deps) {
+                if (!dep.enabledBy.isEmpty() && !ConfigSwitch.isOn(configDir, dep.enabledBy)) {
+                    off.add(dep.id);
+                    LOG.info("{} doesn't need {}: {} is off", mod.modId, dep.displayName(), dep.enabledBy);
+                }
+            }
+            if (off.isEmpty()) {
+                on.add(mod);
+                continue;
+            }
+            List<DepDeclaration> kept = new ArrayList<>();
+            for (DepDeclaration dep : mod.deps) {
+                if (!off.contains(dep.id) && !off.contains(dep.alternativeOf)) {
+                    kept.add(dep);
+                }
+            }
+            on.add(new ModDeclaration(mod.modId, mod.className, mod.source, kept));
+        }
+        return on;
     }
 
     /** First one wins, so a jar seen on the class path and in the mods folder counts once. */

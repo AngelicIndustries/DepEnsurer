@@ -65,6 +65,13 @@ public @interface EnsureDep {
     /** Missing is not an error; check {@code DepEnsurerAPI.isPresent}. */
     boolean optional() default false;
 
+    /**
+     * A boolean in a Forge config file that switches this dep on, as {@code "<file in config/>:<category>.<key>"}, for
+     * example {@code "mymod.cfg:mobs.giraffe"}. While it is not true, or the file or key is missing, the dep is not
+     * downloaded, reported or served. Empty: always on.
+     */
+    String enabledBy() default "";
+
     enum Side {
         /** Assets only: a dedicated server neither downloads nor reports it, but still neutralizes it. */
         CLIENT,

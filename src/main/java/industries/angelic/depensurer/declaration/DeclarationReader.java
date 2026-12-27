@@ -110,7 +110,8 @@ public final class DeclarationReader {
             remap,
             bool(dep, "neutralize", true),
             parsedSide,
-            bool(dep, "optional", false));
+            bool(dep, "optional", false),
+            string(dep, "enabledBy"));
     }
 
     private static List<String> defaultInclude() {

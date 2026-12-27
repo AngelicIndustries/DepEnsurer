@@ -46,7 +46,8 @@ public final class PropertiesDeclaration {
             "remap",
             "neutralize",
             "side",
-            "optional"));
+            "optional",
+            "enabledBy"));
     /** Not deps: the list of deps, and the Dep Ensurer version depensurer.gradle.kts uses. */
     private static final Set<String> RESERVED = new LinkedHashSet<>(Arrays.asList("deps", "version"));
 
@@ -254,6 +255,9 @@ public final class PropertiesDeclaration {
                     break;
                 case "optional":
                     dep.optional = bool(value, prefix + "optional", errors);
+                    break;
+                case "enabledBy":
+                    dep.enabledBy = value;
                     break;
                 default:
                     throw new IllegalStateException(entry.getKey());

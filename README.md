@@ -61,9 +61,10 @@ Or with `@EnsureDep` on the `@Mod` class, adding the api jar as `compileOnly` an
 
 Fields: `name`, `file`, `sha1`, `modId` and `versions` (match any jar with that mod id and version), `alternativeOf`,
 `curseforge`, `modrinth`, `urls` (extra mirrors), `include` and `exclude` (globs, `assets/**` by default), `remap`
-(`from/ -> to/`), `neutralize` (default true), `side` (`CLIENT` or `BOTH`), `optional`. In properties, lists take
-commas or semicolons, `curseforge` is `project:slug:file` and `modrinth` is `project:version`. Both ways are checked
-at build time.
+(`from/ -> to/`), `neutralize` (default true), `side` (`CLIENT` or `BOTH`), `optional`, `enabledBy` (a boolean in a
+config file, `file.cfg:category.key`: while it isn't true the jar is neither downloaded nor asked for). In properties,
+lists take commas or semicolons, `curseforge` is `project:slug:file` and `modrinth` is `project:version`. Both ways are
+checked at build time.
 
 `DepEnsurerAPI` gives mods the jar and its entries at runtime.
 

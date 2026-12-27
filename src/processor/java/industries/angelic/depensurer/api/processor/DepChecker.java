@@ -15,6 +15,8 @@ final class DepChecker {
 
     static final Pattern ID = Pattern.compile("[A-Za-z0-9_.-]+");
     private static final Pattern SHA1 = Pattern.compile("[0-9a-f]{40}");
+    /** A file in config/ (no colon), a colon, then categories and the key separated by dots. */
+    private static final Pattern ENABLED_BY = Pattern.compile("[^:]+:[^.:]+(\\.[^.:]+)+");
 
     /** Gets the messages; the caller says which dep they're about. */
     interface Reporter {
@@ -125,6 +127,12 @@ final class DepChecker {
             report.error("side must be CLIENT or BOTH");
         }
 
+        String enabledBy = dep.enabledBy.trim();
+        if (!enabledBy.isEmpty() && !ENABLED_BY.matcher(enabledBy)
+            .matches()) {
+            report.error("enabledBy \"" + enabledBy + "\" must look like \"file.cfg:category.key\"");
+        }
+
         String file = dep.file.trim();
         // Alternatives need no source: players get the primary's link and the full build downloads the primary
         boolean primary = alternativeOf.isEmpty();
@@ -172,6 +180,9 @@ final class DepChecker {
         json.put("neutralize", dep.neutralize);
         json.put("side", side);
         json.put("optional", dep.optional);
+        if (!enabledBy.isEmpty()) {
+            json.put("enabledBy", enabledBy);
+        }
         return json;
     }
 

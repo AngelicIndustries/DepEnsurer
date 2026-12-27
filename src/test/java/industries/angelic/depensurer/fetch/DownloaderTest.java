@@ -116,7 +116,8 @@ public class DownloaderTest {
             Collections.<DepDeclaration.Remap>emptyList(),
             true,
             EnsureDep.Side.CLIENT,
-            false);
+            false,
+            "");
     }
 
     private void modrinthVersion(String sha1, String url) {

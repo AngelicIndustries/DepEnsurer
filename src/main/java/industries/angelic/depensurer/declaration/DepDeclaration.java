@@ -27,10 +27,13 @@ public final class DepDeclaration {
     public final boolean neutralize;
     public final EnsureDep.Side side;
     public final boolean optional;
+    /** {@code "<file in config/>:<category>.<key>"}, empty when always on. */
+    public final String enabledBy;
 
     public DepDeclaration(String id, String name, String file, List<String> sha1, String modId, String versions,
         String alternativeOf, CurseForge curseforge, Modrinth modrinth, List<String> urls, List<String> include,
-        List<String> exclude, List<Remap> remap, boolean neutralize, EnsureDep.Side side, boolean optional) {
+        List<String> exclude, List<Remap> remap, boolean neutralize, EnsureDep.Side side, boolean optional,
+        String enabledBy) {
         this.id = id;
         this.name = name;
         this.file = file;
@@ -47,6 +50,7 @@ public final class DepDeclaration {
         this.neutralize = neutralize;
         this.side = side;
         this.optional = optional;
+        this.enabledBy = enabledBy;
     }
 
     public boolean isAlternative() {

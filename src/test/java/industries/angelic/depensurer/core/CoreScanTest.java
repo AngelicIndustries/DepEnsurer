@@ -83,6 +83,33 @@ public class CoreScanTest {
     }
 
     @Test
+    public void depsSwitchedOffInTheConfigAreNotNeededOrServed() throws Exception {
+        File target = target("aether.jar");
+        declare(
+            dep("legacy", sha1Of(target) + ", \"enabledBy\": \"departure.cfg:mobs.legacy\""),
+            dep("mirror", sha1Of(target) + ", \"alternativeOf\": \"legacy\""),
+            dep("gone", "\"modId\": \"gone\", \"enabledBy\": \"departure.cfg:mobs.gone\""));
+
+        Resolution off = run();
+        assertTrue(target.exists());
+        assertTrue(off.resolved.isEmpty());
+        assertTrue(off.missing.isEmpty());
+        assertEquals(1, off.declarations.size());
+        assertTrue(off.declarations.get(0).deps.isEmpty());
+
+        File config = new File(temp.getRoot(), "config");
+        config.mkdirs();
+        Files.write(
+            new File(config, "departure.cfg").toPath(),
+            "mobs {\n    B:legacy=true\n    B:gone=false\n}\n".getBytes(StandardCharsets.UTF_8));
+        Resolution on = run();
+        assertFalse(target.exists());
+        assertNotNull(on.find("departure", "legacy"));
+        assertTrue(on.missing.isEmpty());
+        assertEquals(2, on.declarations.get(0).deps.size());
+    }
+
+    @Test
     public void usesAJarDisabledOnAnEarlierLaunch() throws Exception {
         File target = target("aether.jar.disabled");
         declare(dep("legacy", sha1Of(target)));

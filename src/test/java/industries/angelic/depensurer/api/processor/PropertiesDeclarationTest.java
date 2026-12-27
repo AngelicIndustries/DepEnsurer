@@ -89,7 +89,9 @@ public class PropertiesDeclarationTest {
                 "depensurer.legacy.side",
                 "both",
                 "depensurer.legacy.optional",
-                "TRUE"));
+                "TRUE",
+                "depensurer.legacy.enabledBy",
+                "aether.cfg:legacy.assets"));
         assertEquals(Collections.emptyList(), errors);
         assertEquals(
             Collections.singletonList(
@@ -123,6 +125,8 @@ public class PropertiesDeclarationTest {
         assertFalse(legacy.neutralize);
         assertEquals(EnsureDep.Side.BOTH, legacy.side);
         assertTrue(legacy.optional);
+        assertEquals("aether.cfg:legacy.assets", legacy.enabledBy);
+        assertEquals("", aether2.enabledBy);
     }
 
     @Test
@@ -149,7 +153,7 @@ public class PropertiesDeclarationTest {
             errors.contains(
                 "depensurer.a.sha: sha is not a field; the fields are "
                     + "name, file, sha1, modId, versions, alternativeOf, curseforge, modrinth, urls, include, exclude, remap, "
-                    + "neutralize, side, optional"));
+                    + "neutralize, side, optional, enabledBy"));
         assertTrue(errors.toString(), errors.contains("depensurer.b.* is set but b isn't in depensurer.deps"));
         assertTrue(
             errors.toString(),
@@ -191,7 +195,9 @@ public class PropertiesDeclarationTest {
                     "depensurer.a.neutralize",
                     "yes",
                     "depensurer.a.side",
-                    "server")));
+                    "server",
+                    "depensurer.a.enabledBy",
+                    "giraffe")));
         assertTrue(errors.toString(), errors.contains("depensurer.a: sha1 \"abc\" is not 40 hex digits"));
         assertTrue(
             errors.toString(),
@@ -201,6 +207,9 @@ public class PropertiesDeclarationTest {
             errors.contains("depensurer.a.modrinth must be project:version, for example YhmgMVyu:4NuI8eHN"));
         assertTrue(errors.toString(), errors.contains("depensurer.a.neutralize must be true or false"));
         assertTrue(errors.toString(), errors.contains("depensurer.a: side must be CLIENT or BOTH"));
+        assertTrue(
+            errors.toString(),
+            errors.contains("depensurer.a: enabledBy \"giraffe\" must look like \"file.cfg:category.key\""));
     }
 
     @Test

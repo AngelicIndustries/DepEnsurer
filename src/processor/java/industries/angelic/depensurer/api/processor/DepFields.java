@@ -28,6 +28,7 @@ final class DepFields {
     boolean neutralize = true;
     String side = EnsureDep.Side.CLIENT.name();
     boolean optional;
+    String enabledBy = "";
 
     static DepFields of(EnsureDep dep) {
         DepFields fields = new DepFields();
@@ -56,6 +57,7 @@ final class DepFields {
         fields.side = dep.side()
             .name();
         fields.optional = dep.optional();
+        fields.enabledBy = dep.enabledBy();
         return fields;
     }
 }
