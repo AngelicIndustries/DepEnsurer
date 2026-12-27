@@ -26,7 +26,7 @@ import industries.angelic.depensurer.declaration.ModDeclaration;
 @Mod(
     modid = DepEnsurer.MODID,
     name = "Dep Ensurer",
-    version = Tags.VERSION,
+    version = Tags.FML_VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
     acceptableRemoteVersions = "*",
     guiFactory = "industries.angelic.depensurer.gui.GuiFactory",
