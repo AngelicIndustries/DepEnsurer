@@ -83,8 +83,10 @@ tasks.named<JavaCompile>(curseForgeSourceSet.compileJavaTaskName).configure {
     options.annotationProcessorPath = configurations.named("annotationProcessor").get()
 }
 
+// gtnhgradle 2.0.36 and newer expand mcmod.info in processMcmodInfo, older versions in processResources
+val mcmodInfoTask = tasks.named(if ("processMcmodInfo" in tasks.names) "processMcmodInfo" else "processResources")
 val curseForgeMcmodInfo = tasks.register<Copy>("curseForgeMcmodInfo") {
-    from(tasks.named("processResources")) {
+    from(mcmodInfoTask) {
         include("mcmod.info")
     }
     into(layout.buildDirectory.dir("generated/curseforgeResources"))
